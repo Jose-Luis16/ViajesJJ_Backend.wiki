@@ -56,3 +56,32 @@ Sigue estos pasos para ejecutar **viajesJJ-backend** en local.
    Iniciando el backend en el puerto 8080
    ```
    La API estará disponible en `http://localhost:8080`.
+
+# 🏗️ Arquitectura del Proyecto
+
+El proyecto sigue una estructura modular por capas dentro del directorio `src/`, separando la configuración de datos, el enrutamiento, los controladores y la lógica de negocio.
+
+## 📂 Estructura de Directorios
+
+```text
+viajesJJ-backend/
+├── lugares.sql                     # Script de creación de tablas SQLite
+├── package.json                    # Metadatos, scripts y dependencias
+└── src/
+    ├── app.js                      # Punto de entrada, configuración de Express y datos iniciales
+    ├── configuration/
+    │   └── database.js             # Instancia y conexión de Knex con SQLite3
+    ├── route/
+    │   └── cities.js               # Definición de rutas HTTP (Express Router)
+    ├── controller/
+    │   └── cities.js               # Controladores de petición/respuesta (req, res)
+    └── serviece/
+        └── cities.js               # Capa de servicios / consultas a base de datos
+```
+
+## 🔄 Flujo de Datos
+1. **`src/app.js`**: Inicializa la aplicación Express, habilita `cors()` y `express.json()`, y levanta el servidor en el puerto `8080`. Actualmente sirve los datos iniciales en memoria (`lugares` y `rutas`).
+2. **`src/route/cities.js`**: Define el enrutador (`citiesRouter`) mapeando los verbos HTTP (`GET`, `POST`, `DELETE`) hacia los controladores.
+3. **`src/controller/cities.js`**: Recibe los parámetros (`req.params` / `req.body`), invoca la capa de servicio y devuelve los códigos de estado HTTP correspondientes (`200`, `201`, `204`).
+4. **`src/configuration/database.js`**: Configura **Knex** apuntando al cliente `sqlite3` con `useNullAsDefault: true`.
+
